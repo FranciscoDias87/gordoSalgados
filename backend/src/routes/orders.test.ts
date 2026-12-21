@@ -318,6 +318,45 @@ describe('PATCH /api/orders/:id/status', () => {
     }
   );
 
+  it('envia template para o cliente quando o pedido é confirmado', async () => {
+    mockedOrderService.updateStatus.mockResolvedValue({
+      id: 'order-1',
+      order_number: 42,
+      customer_name: 'Maria',
+      customer_phone: '5511988887777',
+      items: VALID_BODY.items,
+      subtotal: 17,
+      delivery_fee: 0,
+      total: 17,
+      delivery_type: 'retirada',
+      address: null,
+      status: 'confirmado',
+      whatsapp_message_id: null,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    } satisfies Order);
+
+    const token = AuthService.generateToken({ userId: 'u1', email: 'admin@teste.com', role: 'editor' });
+    const res = await request(app)
+      .patch('/api/orders/order-1/status')
+      .set('Cookie', `auth-token=${token}`)
+      .send({ status: 'confirmado' });
+
+    expect(res.status).toBe(200);
+    expect(mockedSendTemplateMessage).toHaveBeenCalledWith(
+      '5511988887777',
+      'pedido_confirmado',
+      'pt_BR',
+      [
+        {
+          type: 'body',
+          parameters: [{ type: 'text', text: '42' }],
+        },
+      ]
+    );
+    expect(mockedSendTextMessage).not.toHaveBeenCalled();
+  });
+
   it('mantém o status atualizado mesmo se a Meta rejeitar o template', async () => {
     mockedSendTemplateMessage.mockRejectedValue(new Error('template não aprovado'));
     const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});

@@ -44,8 +44,8 @@ function isSubmittedOrderItems(items: unknown): items is SubmittedOrderItem[] {
 
 const STATUS_MESSAGES: Record<Order["status"], string | null> = {
   pendente: null,
-  confirmado: "Seu pedido foi confirmado! ✅",
-  preparo: "Seu pedido está sendo preparado! 🕒",
+  confirmado: null,
+  preparo: null,
   saiu_entrega: "Seu pedido saiu para entrega 🛵",
   concluido: "Pedido entregue. Bom apetite! 🎉",
   cancelado: "Seu pedido foi cancelado.",
@@ -223,11 +223,11 @@ router.patch(
       const order = await orderService.updateStatus(req.params.id, status);
 
       const message = STATUS_MESSAGES[status];
-      if (status === "preparo") {
+      if (status === "confirmado" || status === "preparo") {
         try {
           await sendTemplateMessage(
             order.customer_phone,
-            "pedido_em_preparo",
+            status === "confirmado" ? "pedido_confirmado" : "pedido_em_preparo",
             "pt_BR",
             [
               {
