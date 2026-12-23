@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { LayoutDashboard, ShoppingBag, LogOut, ShieldPlus, ClipboardList } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 
@@ -20,7 +20,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     }
   }, [isLoginPage, isAuthenticated, isLoading, router]);
 
-  if (isLoading) return <div className="min-h-screen flex items-center justify-center">Carregando...</div>;
+  if (isLoading) return <div className="flex min-h-dvh items-center justify-center px-4">Carregando...</div>;
   if (isLoginPage) return <>{children}</>;
   if (!isAuthenticated) return null;
 
@@ -32,7 +32,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   return (
-    <div className="min-h-screen flex bg-gray-50">
+    <div className="flex min-h-dvh bg-gray-50">
+      <header className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between border-b border-gray-200 bg-white px-4 md:hidden">
+        <h2 className="font-bold text-red-600">Painel Admin</h2>
+        <button
+          type="button"
+          onClick={async () => { await logout(); router.push('/admin/login'); }}
+          className="flex h-11 w-11 items-center justify-center text-gray-600"
+          aria-label="Sair"
+        >
+          <LogOut className="h-5 w-5" />
+        </button>
+      </header>
+
       {/* Sidebar */}
       <aside className="w-64 bg-white border-r border-gray-200 hidden md:flex flex-col">
         <div className="p-6 border-b border-gray-100">
@@ -62,9 +74,27 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-8 overflow-y-auto">
+      <main className="min-w-0 flex-1 px-4 pb-24 pt-16 md:px-8 md:pb-8 md:pt-8">
         {children}
       </main>
+
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid h-[calc(4.25rem+env(safe-area-inset-bottom))] grid-cols-4 border-t border-gray-200 bg-white px-1 pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Navegação administrativa">
+        {menuItems.map((item) => {
+          const active = pathname === item.path;
+          return (
+            <Link
+              key={item.path}
+              href={item.path}
+              className={`flex min-h-11 flex-col items-center justify-center gap-1 text-[11px] font-medium ${
+                active ? 'text-red-700' : 'text-gray-500'
+              }`}
+            >
+              <item.icon className="h-5 w-5" />
+              {item.name}
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   );
 }

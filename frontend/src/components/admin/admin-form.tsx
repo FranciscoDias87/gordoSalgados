@@ -74,13 +74,22 @@ export function AdminForm({ admin, onSave, trigger }: AdminFormProps) {
           </div>
           <div>
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <Input
+              id="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
           </div>
           <div>
             <Label htmlFor="password">{admin ? 'Nova senha (deixe em branco para manter)' : 'Senha'}</Label>
             <Input
               id="password"
               type="password"
+              autoComplete={admin ? 'new-password' : 'new-password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required={!admin}

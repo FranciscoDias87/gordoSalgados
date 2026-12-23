@@ -49,7 +49,7 @@ export default function ProductsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-2xl font-bold text-gray-900">Gerenciar Produtos</h1>
         <ProductForm
           onSave={handleAddProduct}
@@ -64,7 +64,64 @@ export default function ProductsPage() {
 
       {error && <p className="text-sm text-red-600">{error}</p>}
 
-      <div className="bg-white shadow overflow-hidden sm:rounded-md">
+      <div className="space-y-3 md:hidden">
+        {(products as AdminProductRow[]).map((product) => (
+          <div key={product.id} className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+            <div className="flex items-start gap-3">
+              {product.image_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={product.image_url}
+                  alt={product.name}
+                  className="h-16 w-16 shrink-0 rounded-md object-cover"
+                />
+              ) : (
+                <div className="h-16 w-16 shrink-0 rounded-md bg-gray-100" />
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-gray-900">{product.name}</p>
+                {product.description && (
+                  <p className="mt-1 line-clamp-2 text-sm text-gray-500">{product.description}</p>
+                )}
+                <p className="mt-2 text-sm font-medium text-gray-900">R$ {product.price.toFixed(2)}</p>
+              </div>
+            </div>
+            <div className="mt-3 flex items-center justify-between border-t pt-3">
+              <span className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${
+                product.available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+              }`}>
+                {product.available ? 'Disponível' : 'Indisponível'}
+              </span>
+              <div className="flex items-center gap-1">
+                <ProductForm
+                  product={product}
+                  onSave={(updated) => handleUpdateProduct(updated, product.id)}
+                  trigger={
+                    <Button variant="ghost" size="icon" aria-label={`Editar ${product.name}`}>
+                      <Edit className="h-4 w-4 text-blue-600" />
+                    </Button>
+                  }
+                />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => handleDelete(product.id)}
+                  aria-label={`Excluir ${product.name}`}
+                >
+                  <Trash2 className="h-4 w-4 text-red-600" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        ))}
+        {products.length === 0 && (
+          <div className="rounded-lg bg-white py-10 text-center text-gray-500 shadow">
+            Nenhum produto encontrado.
+          </div>
+        )}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-md bg-white shadow md:block">
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>

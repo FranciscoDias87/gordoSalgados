@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { AdminForm, type AdminFormValues, type AdminRow } from '../../../components/admin/admin-form';
+import { AdminForm, type AdminFormValues } from '../../../components/admin/admin-form';
 import { Button } from '@/components/ui/button';
 import { Plus, Edit, Trash2, Shield, Eye, Edit3 } from 'lucide-react';
 import { useAdmins } from '@/hooks/use-admins';
@@ -14,13 +13,12 @@ export default function AdminsPage() {
     createAdmin,
     updateAdmin,
     deleteAdmin,
-    clearError,
   } = useAdmins();
 
   const handleAddAdmin = async (newAdmin: AdminFormValues) => {
     try {
       await createAdmin(newAdmin);
-    } catch (error) {
+    } catch {
       // Error já é tratado pelo hook
     }
   };
@@ -28,7 +26,7 @@ export default function AdminsPage() {
   const handleUpdateAdmin = async (updatedAdmin: AdminFormValues, id: string) => {
     try {
       await updateAdmin(id, updatedAdmin);
-    } catch (error) {
+    } catch {
       // Error já é tratado pelo hook
     }
   };
@@ -38,7 +36,7 @@ export default function AdminsPage() {
 
     try {
       await deleteAdmin(id);
-    } catch (error) {
+    } catch {
       // Error já é tratado pelo hook
     }
   };
@@ -79,7 +77,7 @@ export default function AdminsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-2xl font-bold text-gray-900">Gerenciar Admins</h1>
         <AdminForm
           onSave={handleAddAdmin}
@@ -92,7 +90,60 @@ export default function AdminsPage() {
         />
       </div>
 
-      <div className="bg-white shadow overflow-hidden sm:rounded-md">
+      {error && <p className="text-sm text-red-600">{error}</p>}
+
+      <div className="space-y-3 md:hidden">
+        {admins.map((admin) => (
+          <div key={admin.id} className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-semibold text-gray-900">{admin.name}</p>
+                <p className="mt-1 break-all text-sm text-gray-500">{admin.email}</p>
+              </div>
+              <span className={`shrink-0 rounded-full px-2 py-1 text-xs font-semibold ${
+                admin.is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+              }`}>
+                {admin.is_active ? 'Ativo' : 'Inativo'}
+              </span>
+            </div>
+            <div className="mt-3 flex items-center justify-between border-t pt-3">
+              <div className="flex items-center text-sm text-gray-700">
+                {getRoleIcon(admin.role)}
+                <span className="ml-2">{getRoleLabel(admin.role)}</span>
+              </div>
+              <div className="flex items-center">
+                <AdminForm
+                  admin={admin}
+                  onSave={(updated) => handleUpdateAdmin(updated, admin.id)}
+                  trigger={
+                    <Button variant="ghost" size="icon" aria-label={`Editar ${admin.name}`}>
+                      <Edit className="h-4 w-4 text-blue-600" />
+                    </Button>
+                  }
+                />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => handleDelete(admin.id)}
+                  aria-label={`Excluir ${admin.name}`}
+                >
+                  <Trash2 className="h-4 w-4 text-red-600" />
+                </Button>
+              </div>
+            </div>
+            <p className="mt-2 text-xs text-gray-500">
+              Último login: {admin.last_login ? new Date(admin.last_login).toLocaleString('pt-BR') : 'Nunca'}
+            </p>
+          </div>
+        ))}
+        {admins.length === 0 && (
+          <div className="rounded-lg bg-white py-10 text-center text-gray-500 shadow">
+            Nenhum admin encontrado.
+          </div>
+        )}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-md bg-white shadow md:block">
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>

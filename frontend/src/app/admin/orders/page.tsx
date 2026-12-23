@@ -45,7 +45,7 @@ export default function OrdersPage() {
       <div className="space-y-4">
         {orders.map((order) => (
           <div key={order.id} className="rounded-lg border bg-white p-4 shadow-sm">
-            <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="font-semibold">
                   Pedido #{order.order_number} — {order.customer_name}
@@ -56,13 +56,13 @@ export default function OrdersPage() {
                 </p>
                 {order.address && <p className="text-sm text-gray-500">{order.address}</p>}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                 <Badge variant={STATUS_VARIANTS[order.status]}>{STATUS_LABELS[order.status]}</Badge>
                 <Select
                   value={order.status}
                   onValueChange={(value) => updateStatus(order.id, value as Order['status'])}
                 >
-                  <SelectTrigger className="w-[160px]">
+                  <SelectTrigger className="w-full sm:w-[160px]">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
