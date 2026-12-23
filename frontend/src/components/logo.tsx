@@ -5,9 +5,8 @@ import { cn } from '@/lib/utils';
 export function Logo({ className }: { className?: string }) {
   return (
     <Link href="/" className={cn('flex items-center gap-2', className)}>
-      {/* Se tiver uma imagem de logo real, use <Image /> aqui ao invés do ícone */}
-      <ChefHat className="h-8 w-8 text-primary" />
-      <span className="font-headline text-2xl font-bold tracking-tighter">
+      <ChefHat className="h-7 w-7 shrink-0 text-primary sm:h-8 sm:w-8" />
+      <span className="font-headline text-xl font-bold tracking-tighter sm:text-2xl">
         Gordo Salgados
       </span>
     </Link>

@@ -28,7 +28,7 @@ export function WhatsAppFab() {
   return (
     <div
       className={cn(
-        'fixed bottom-8 right-8 z-50 transition-transform duration-300 ease-in-out',
+        'fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 transition-transform duration-300 ease-in-out sm:bottom-6 sm:right-6',
         isVisible
           ? 'scale-100 opacity-100'
           : 'scale-95 opacity-0 pointer-events-none'
@@ -37,7 +37,7 @@ export function WhatsAppFab() {
       <Button
         asChild
         size="icon"
-        className="h-16 w-16 rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#128C7E]"
+        className="h-14 w-14 rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#128C7E] sm:h-16 sm:w-16"
       >
         <Link
           href={`${whatsappLink}?text=Olá!%20Eu%20gostaria%20de%20fazer%20um%20pedido%20na%20${siteConfig.businessName}`}
@@ -45,7 +45,7 @@ export function WhatsAppFab() {
           rel="noopener noreferrer"
           aria-label="Pedir via WhatsApp"
         >
-          <WhatsAppIcon className="h-24 w-24" />
+          <WhatsAppIcon className="h-7 w-7 sm:h-8 sm:w-8" />
         </Link>
       </Button>
     </div>

@@ -57,20 +57,20 @@ export default function Home() {
     <>
       <section
         id="hero"
-        className="container grid grid-cols-1 items-center gap-8 py-16 md:grid-cols-2 md:py-24"
+        className="container grid grid-cols-1 items-center gap-8 py-10 sm:py-16 md:grid-cols-2 md:py-24"
       >
         <div
           className="flex animate-fade-in-up flex-col items-start gap-6 opacity-0"
           style={{ animationDelay: "0.2s" }}
         >
-          <h1 className="font-headline text-5xl font-bold leading-tight md:text-6xl">
+          <h1 className="font-headline text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
             O sabor que abraça o seu coração
           </h1>
-          <p className="text-lg text-foreground/80 md:text-xl">
+          <p className="text-base leading-relaxed text-foreground/80 sm:text-lg md:text-xl">
             Os melhores salgados artesanais da região, feitos com ingredientes
             premium e fritos na hora. Peça já o seu!
           </p>
-          <Button asChild size="lg" variant="secondary" className="text-lg">
+          <Button asChild size="lg" variant="secondary" className="w-full text-base sm:w-auto sm:text-lg">
             <Link
               href={`${whatsappLink}?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido%20na%20${siteConfig.businessName}.`}
               target="_blank"
@@ -82,14 +82,14 @@ export default function Home() {
           </Button>
         </div>
         <div
-          className="relative h-80 w-full animate-fade-in-up overflow-hidden rounded-2xl shadow-2xl opacity-0 md:h-[450px]"
+          className="relative h-64 w-full animate-fade-in-up overflow-hidden rounded-2xl shadow-2xl opacity-0 sm:h-80 md:h-[450px]"
           style={{ animationDelay: "0.4s" }}
         >
           {heroImage && (
             <ResponsiveImage
               src={heroImage.imageUrl}
               alt={heroImage.description}
-              containerClassName="relative h-80 w-full md:h-[450px]"
+              containerClassName="relative h-64 w-full sm:h-80 md:h-[450px]"
               priority
             />
           )}
@@ -98,10 +98,10 @@ export default function Home() {
 
       <section
         id="cardapio"
-        className="container animate-fade-in-up py-16 opacity-0"
+        className="container animate-fade-in-up py-10 opacity-0 sm:py-16"
         style={{ animationDelay: "0.5s" }}
       >
-        <h2 className="text-center font-headline text-4xl font-bold">
+        <h2 className="text-center font-headline text-3xl font-bold sm:text-4xl">
           Cardápio
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-foreground/70">
@@ -113,23 +113,23 @@ export default function Home() {
 
       <section
         id="kits-festa"
-        className="container animate-fade-in-up py-16 opacity-0"
+        className="container animate-fade-in-up py-10 opacity-0 sm:py-16"
         style={{ animationDelay: "0.6s" }}
       >
-        <div className="rounded-2xl border-4 border-primary bg-primary/5 p-8 text-center shadow-lg md:p-12">
+        <div className="rounded-2xl border-2 border-primary bg-primary/5 p-5 text-center shadow-lg sm:border-4 sm:p-8 md:p-12">
           <div className="mx-auto mb-4 inline-block rounded-full bg-primary/10 p-4">
             <PartyPopper className="size-10 text-primary" />
           </div>
-          <h2 className="mb-4 font-headline text-4xl font-bold">
+          <h2 className="mb-4 font-headline text-3xl font-bold sm:text-4xl">
             Kits para sua Festa!
           </h2>
-          <p className="mx-auto mb-8 max-w-3xl text-lg text-foreground/80">
+          <p className="mx-auto mb-6 max-w-3xl text-base text-foreground/80 sm:mb-8 sm:text-lg">
             Leve o sabor inconfundível da {siteConfig.businessName} para o seu
             evento. Temos opções de kits com centos de salgados que vão
             surpreender seus convidados. Entre em contato para um orçamento
             personalizado!
           </p>
-          <Button asChild size="lg" variant="secondary" className="text-lg">
+          <Button asChild size="lg" variant="secondary" className="w-full text-base sm:w-auto sm:text-lg">
             <Link
               href={`${whatsappLink}?text=Olá!%20Gostaria%20de%20um%20orçamento%20para%20um%20Kit%20Festa.`}
               target="_blank"
@@ -144,14 +144,14 @@ export default function Home() {
 
       <section
         id="porque-nos"
-        className="animate-fade-in-up bg-muted/50 py-16 opacity-0 sm:py-24"
+        className="animate-fade-in-up bg-muted/50 py-10 opacity-0 sm:py-16 md:py-24"
         style={{ animationDelay: "0.7s" }}
       >
         <div className="container">
-          <h2 className="text-center font-headline text-4xl font-bold">
+          <h2 className="text-center font-headline text-3xl font-bold sm:text-4xl">
             Por que escolher a {siteConfig.businessName}?
           </h2>
-          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-12 sm:gap-10 md:grid-cols-3 md:gap-12">
             {features.map((feature) => (
               <div
                 key={feature.title}
@@ -170,10 +170,10 @@ export default function Home() {
 
       <section
         id="depoimentos"
-        className="container animate-fade-in-up py-16 opacity-0 sm:py-24"
+        className="container animate-fade-in-up py-10 opacity-0 sm:py-16 md:py-24"
         style={{ animationDelay: "0.8s" }}
       >
-        <h2 className="text-center font-headline text-4xl font-bold">
+        <h2 className="text-center font-headline text-3xl font-bold sm:text-4xl">
           O que nossos clientes dizem
         </h2>
         <Carousel
@@ -181,7 +181,7 @@ export default function Home() {
             align: "start",
             loop: true,
           }}
-          className="mx-auto mt-12 w-full max-w-xs sm:max-w-2xl lg:max-w-4xl"
+          className="mx-auto mt-8 w-full max-w-sm sm:mt-12 sm:max-w-2xl lg:max-w-4xl"
         >
           <CarouselContent>
             {testimonials.map((testimonial) => (
@@ -224,23 +224,23 @@ export default function Home() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="ml-8 sm:ml-4" />
-          <CarouselNext className="mr-8 sm:mr-4" />
+          <CarouselPrevious className="ml-10 sm:ml-4" />
+          <CarouselNext className="mr-10 sm:mr-4" />
         </Carousel>
       </section>
 
       <section
         id="localizacao"
-        className="container animate-fade-in-up py-16 opacity-0"
+        className="container animate-fade-in-up py-10 opacity-0 sm:py-16"
         style={{ animationDelay: "0.9s" }}
       >
-        <h2 className="text-center font-headline text-4xl font-bold">
+        <h2 className="text-center font-headline text-3xl font-bold sm:text-4xl">
           Onde Estamos
         </h2>
-        <p className="mt-4 text-center text-lg text-foreground/80">
+        <p className="mt-3 text-center text-base text-foreground/80 sm:mt-4 sm:text-lg">
           Venha nos fazer uma visita e retirar seus salgados quentinhos!
         </p>
-        <div className="relative mt-8 h-80 w-full overflow-hidden rounded-2xl shadow-lg md:h-[450px]">
+        <div className="relative mt-6 h-64 w-full overflow-hidden rounded-2xl shadow-lg sm:mt-8 sm:h-80 md:h-[450px]">
           <iframe
             src={siteConfig.contact.googleMapsEmbedUrl}
             width="100%"
@@ -255,12 +255,12 @@ export default function Home() {
       </section>
       <section
         id="contato"
-        className="container animate-fade-in-up py-16 opacity-0 sm:py-24"
+        className="container animate-fade-in-up py-10 opacity-0 sm:py-16 md:py-24"
         style={{ animationDelay: "1.0s" }}
       >
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="font-headline text-4xl font-bold">Entre em Contato</h2>
-          <p className="mt-4 text-lg text-foreground/80">
+          <h2 className="font-headline text-3xl font-bold sm:text-4xl">Entre em Contato</h2>
+          <p className="mt-3 text-base text-foreground/80 sm:mt-4 sm:text-lg">
             Estamos prontos para atender você!
           </p>
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">

@@ -133,7 +133,7 @@ export function CartWidget() {
             <span className="sr-only">Carrinho</span>
           </Button>
         </SheetTrigger>
-        <SheetContent side="right" className="flex flex-col">
+        <SheetContent side="right" className="flex flex-col p-4 sm:p-6">
           <SheetHeader>
             <SheetTitle>Seu carrinho</SheetTitle>
           </SheetHeader>
@@ -159,7 +159,7 @@ export function CartWidget() {
                     <Button
                       variant="outline"
                       size="icon"
-                      className="h-7 w-7"
+                      className="h-11 w-11 sm:h-8 sm:w-8"
                       onClick={() => updateQty(item.product_id, item.qty - 1)}
                     >
                       <Minus className="h-3 w-3" />
@@ -168,7 +168,7 @@ export function CartWidget() {
                     <Button
                       variant="outline"
                       size="icon"
-                      className="h-7 w-7"
+                      className="h-11 w-11 sm:h-8 sm:w-8"
                       onClick={() => updateQty(item.product_id, item.qty + 1)}
                     >
                       <Plus className="h-3 w-3" />
@@ -176,7 +176,7 @@ export function CartWidget() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-7 w-7 text-destructive"
+                      className="h-11 w-11 text-destructive sm:h-8 sm:w-8"
                       onClick={() => removeItem(item.product_id)}
                     >
                       <Trash2 className="h-3 w-3" />
@@ -216,7 +216,11 @@ export function CartWidget() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div>
               <Label htmlFor="customer_name">Nome</Label>
-              <Input id="customer_name" {...form.register("customer_name")} />
+              <Input
+                id="customer_name"
+                autoComplete="name"
+                {...form.register("customer_name")}
+              />
               {form.formState.errors.customer_name && (
                 <p className="mt-1 text-sm text-destructive">
                   {form.formState.errors.customer_name.message}
@@ -228,6 +232,9 @@ export function CartWidget() {
               <Label htmlFor="customer_phone">WhatsApp (com DDD)</Label>
               <Input
                 id="customer_phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 placeholder="11988887777"
                 {...form.register("customer_phone")}
               />
@@ -245,7 +252,7 @@ export function CartWidget() {
                 onValueChange={(v) =>
                   form.setValue("delivery_type", v as "entrega" | "retirada")
                 }
-                className="mt-2 flex gap-6"
+                className="mt-2 flex flex-col gap-3 sm:flex-row sm:gap-6"
               >
                 <div className="flex items-center gap-2">
                   <RadioGroupItem value="retirada" id="retirada" />

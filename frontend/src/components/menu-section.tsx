@@ -59,9 +59,13 @@ export function MenuSection() {
 
   return (
     <Tabs defaultValue={menu[0].name} className="mt-8">
-      <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+      <TabsList className="flex h-auto w-full justify-start overflow-x-auto rounded-lg p-1 sm:grid sm:grid-cols-2 md:grid-cols-4">
         {menu.map((category) => (
-          <TabsTrigger key={category.id} value={category.name}>
+          <TabsTrigger
+            key={category.id}
+            value={category.name}
+            className="min-h-11 min-w-[7rem] shrink-0 sm:min-w-0"
+          >
             {category.name}
           </TabsTrigger>
         ))}
@@ -69,14 +73,14 @@ export function MenuSection() {
 
       {menu.map((category) => (
         <TabsContent key={category.id} value={category.name}>
-          <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {category.products.map((item) => (
               <Card
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-xl shadow-lg transition-transform hover:scale-105"
+                className="flex flex-col overflow-hidden rounded-xl shadow-lg transition-transform active:scale-[0.99] sm:hover:scale-[1.02]"
               >
                 <CardHeader className="p-0">
-                  <div className="relative h-48 w-full bg-muted">
+                  <div className="relative h-44 w-full bg-muted sm:h-48">
                     {item.image_url && (
                       <Image
                         src={item.image_url}

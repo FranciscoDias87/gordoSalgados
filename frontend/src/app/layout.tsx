@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { siteMetadata } from '@/lib/metadata';
@@ -6,6 +6,13 @@ import { Providers } from '@/components/providers';
 import { MainLayout } from '@/components/layout/main-layout';
 
 export const metadata: Metadata = siteMetadata;
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#f7efcf',
+};
 
 export default function RootLayout({
   children,
